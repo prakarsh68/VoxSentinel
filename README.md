@@ -1,1148 +1,607 @@
-<div align="center">
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║   VoiceShield · Real-time Voice Forensics for Banking Fraud Defense      ║
+║   UCO Bank × IIT KGP — Hackathon 2026                                     ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
 
-<img src="frontend/public/shield.svg" width="100" height="100" alt="VoiceShield Logo" />
+<a name="top"></a>
 
-<h1>🛡️ VoiceShield</h1>
+<!-- Animated wave header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1d3a,50:0e3b66,100:d4af37&height=220&section=header&text=VoiceShield&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Real-time%20AI%20Voice%20Forensics%20for%20Banking%20Fraud%20Defense&descSize=18&descAlignY=60&descAlign=50&animation=fadeIn" alt="VoiceShield banner" />
+</p>
 
-<p><strong>Real-Time Audio Forensics for Synthetic Voice Detection</strong></p>
+<p align="center">
+  <img src="frontend/public/shield.svg" width="92" alt="VoiceShield logo" />
+</p>
 
-<p>UCO Bank x IIT KGP Hackathon 2026 &nbsp;·&nbsp; Banking voice-fraud defense &nbsp;·&nbsp; AI deepfake detection</p>
+<p align="center">
+  <a href="#"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2600&pause=700&color=D4AF37&center=true&vCenter=true&width=820&lines=Listen.+Analyze.+Defend.;Catch+synthetic+voices+before+they+drain+accounts.;4+AI+%2B+forensic+tracks+fused+in+real+time.;Sub-second+verdicts+over+WebSocket." alt="Typing tagline" /></a>
+</p>
 
-<br/>
+<p align="center">
+  <a href="https://github.com/shubro18202758/Voice-Sheild/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/shubro18202758/Voice-Sheild?style=for-the-badge&color=d4af37&logo=github&logoColor=white" /></a>
+  <img alt="Python"  src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img alt="React"   src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111" />
+  <img alt="Vite"    src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+  <img alt="HF"      src="https://img.shields.io/badge/HuggingFace-Models-FF6F00?style=for-the-badge&logo=huggingface&logoColor=white" />
+  <img alt="Docker"  src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+</p>
 
-<img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-<img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111" />
-<img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
-<img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+<p align="center">
+  <img alt="License"  src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" />
+  <img alt="Status"   src="https://img.shields.io/badge/Status-Hackathon%20Prototype-blueviolet?style=flat-square" />
+  <img alt="Latency"  src="https://img.shields.io/badge/Stream%20latency-%E2%89%A4%201.5s%20%E2%80%A2%20CPU-0e3b66?style=flat-square" />
+  <img alt="Tracks"   src="https://img.shields.io/badge/Detection%20tracks-4-009688?style=flat-square" />
+  <img alt="ASR"      src="https://img.shields.io/badge/ASR-Whisper--tiny-2C2C2C?style=flat-square" />
+  <img alt="Transport" src="https://img.shields.io/badge/Transport-WebSocket%20%7C%20REST-0079d3?style=flat-square" />
+</p>
 
-<br/><br/>
+<p align="center">
+  <i>Banking fraud in 2026 doesn't knock — it <b>calls</b>. VoiceShield listens with you, every window, every second.</i>
+</p>
 
-<img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square&logo=opensourceinitiative&logoColor=white" />
-<img alt="Hackathon" src="https://img.shields.io/badge/UCO%20Bank%20%C3%97%20IIT%20KGP-Hackathon%202026-orange?style=flat-square" />
-<img alt="Status" src="https://img.shields.io/badge/Status-Prototype-blueviolet?style=flat-square" />
-<img alt="Platform" src="https://img.shields.io/badge/Platform-WebSocket%20%7C%20WebRTC-0079d3?style=flat-square" />
-<img alt="ML" src="https://img.shields.io/badge/ML-PyTorch%20%7C%20HuggingFace-FF6F00?style=flat-square&logo=huggingface&logoColor=white" />
-
-</div>
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="rainbow divider" />
+</p>
 
 ---
 
-## 📚 Table of Contents
+## 🧭 Table of Contents
+
+<table>
+<tr>
+<td valign="top" width="33%">
+
+**🎯 Story**
+- [Abstract](#-abstract)
+- [The Problem](#-the-problem)
+- [Our Answer](#-our-answer)
+- [Demo Tour](#-demo-tour)
+
+</td>
+<td valign="top" width="33%">
+
+**🧠 Engineering**
+- [System Architecture](#-system-architecture)
+- [Detection Tracks](#-the-four-detection-tracks)
+- [Decision & Fusion](#-decision--fusion-logic)
+- [API Surface](#-api-surface)
+- [Repository Layout](#-repository-layout)
+
+</td>
+<td valign="top" width="33%">
+
+**🚀 Operate**
+- [Run It Locally](#-run-it-locally)
+- [Configuration](#-configuration)
+- [Testing & Quality](#-testing--quality)
+- [Transparency Report](#-transparency-report)
+- [Roadmap](#-roadmap)
+- [License & Credits](#-license--credits)
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🎬 Abstract
+
+> **VoiceShield** is a real-time, multi-track AI forensics engine that **listens to live phone or upload audio and decides whether the speaker is a human or a synthetic voice (deepfake / TTS / voice clone)** — within **one analysis window (~1.5 s)**.
+>
+> Built for banking call-centres and KYC flows, it fuses **four independent detectors** (one SOTA transformer + two corroborating neural heads + a physics-based forensic stack) into a single calibrated **fused score**, smooths it with an **EMA stabiliser**, and streams `LIVE / SUSPICIOUS / DEEPFAKE` decisions plus an explanation of *why* over WebSocket — no GPU required for the demo.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/216122041-518ac897-8d92-4c6b-9b3f-ca01dcaf38ee.png" width="36" />
+  <b>One mic → 4 detectors → 1 verdict, every 1.5 seconds.</b>
+  <img src="https://user-images.githubusercontent.com/74038190/216122041-518ac897-8d92-4c6b-9b3f-ca01dcaf38ee.png" width="36" />
+</p>
+
+---
+
+## 🚨 The Problem
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+Voice-cloning tooling (ElevenLabs, XTTS, Tortoise, OpenVoice, F5-TTS…) has crossed the **uncanny line**. A 30-second sample is enough to clone an account-holder, a bank manager, or a relationship officer. Indian banks reported **₹1,765 crore lost to digital frauds in FY24** with **voice-impersonation rising fastest** (RBI Annual Report 2024).
+
+Existing call-centre stacks **do not have a real-time deepfake gate**. By the time a fraud team listens to a recording, the OTP is already typed, the funds already moved.
+
+</td>
+<td width="50%" valign="top">
+
+**What attackers exploit today**
+- 📞 IVR + voice-OTP flows that trust the caller's voice
+- 🧑‍💼 RM / branch-manager impersonation to authorise transfers
+- 🎙️ KYC re-verification by phone
+- 🪪 Synthetic-voice account-takeover after SIM swap
+- 🤖 Real-time TTS streamed *during* a live call
+
+A bank needs a **gatekeeper** that runs **on every window of every call**, transparent enough for compliance and fast enough for humans.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 💡 Our Answer
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="60" />
+</p>
+
+VoiceShield is that gatekeeper. It is:
+
+| ✨ | Property | What it means in practice |
+|----|----------|---------------------------|
+| ⚡ | **Real-time** | 24 kHz audio is sliced into ~1.5 s windows; verdict + EMA smoothing streamed every window over WebSocket. |
+| 🧪 | **Multi-track** | 1 SOTA AST deepfake transformer + Whisper-encoder head + wav2vec2/AASIST head + Forensic-DSP physics module. |
+| 🧠 | **Calibrated fusion** | Per-track sigmoid → weighted ensemble → EMA → thresholded decision. Each track's contribution is reported. |
+| 🔍 | **Explainable** | Verdict comes with reasons (track agreement, EMA trend, forensic flags). One-click PDF report per session. |
+| 📊 | **Batch-mode** | Drop a folder of WAVs → live-streaming evaluation with per-file progress, accuracy, F1, confusion matrix. |
+| 🎙️ | **ASR-aware** | Optional Whisper-tiny live transcription to overlay verdicts on what was actually said. |
+| 🪶 | **CPU-friendly** | Whole prototype runs on a laptop; no CUDA required. Models load on background thread on first launch. |
+| 🧱 | **Self-contained** | One `docker compose up` brings up backend + frontend; no cloud lock-in. |
+
+---
+
+## 🎥 Demo Tour
+
+> Replace the placeholders below with your captured GIFs/screenshots in `docs/media/` after running the demo.
+
+<table>
+<tr>
+<td align="center" width="33%">
+  <b>1 · Live Call Mode</b><br/>
+  <img src="docs/media/demo-live.gif" alt="Live call demo" width="100%" /><br/>
+  <sub>Mic → window → fused score → verdict</sub>
+</td>
+<td align="center" width="33%">
+  <b>2 · Upload & Forensic Report</b><br/>
+  <img src="docs/media/demo-upload.gif" alt="Upload demo" width="100%" /><br/>
+  <sub>WAV/MP3 → per-window scores → PDF report</sub>
+</td>
+<td align="center" width="33%">
+  <b>3 · Dataset Eval (streaming)</b><br/>
+  <img src="docs/media/demo-dataset.gif" alt="Dataset eval" width="100%" /><br/>
+  <sub>Folder upload → live progress + metrics</sub>
+</td>
+</tr>
+</table>
+
+---
+
+## 🏛️ System Architecture
+
+```mermaid
+flowchart LR
+    subgraph CLIENT["🖥️ Frontend · React + Vite + Tailwind"]
+        MIC[["🎙️ Mic / WebRTC"]]
+        UPL[["📤 Upload / Dataset"]]
+        UI[["📊 Dashboard · Wave · Verdict · Transcript"]]
+    end
+
+    subgraph EDGE["🛰️ Transport"]
+        WS{{"WebSocket /ws/stream"}}
+        REST{{"REST /upload · /datasets/evaluate*"}}
+    end
+
+    subgraph BACKEND["🧠 FastAPI · Python 3.11"]
+        RB["🌀 Ring Buffer<br/>(24 kHz · ~1.5 s window)"]
+        FE["🔬 Feature Extractor<br/>(librosa · DSP)"]
+        subgraph TRACKS["🎛️ 4 Detection Tracks"]
+            T1["AST Deepfake<br/>(motheecreator + fallbacks)"]
+            T2["Whisper-encoder head"]
+            T3["wav2vec2 + AASIST head"]
+            T4["Forensic-DSP<br/>(physics & artefacts)"]
+        end
+        FUSE["⚖️ Calibrated Fusion + EMA"]
+        DEC["🚦 Decision Engine<br/>LIVE · SUSPICIOUS · DEEPFAKE"]
+        ASR["📝 Whisper-tiny ASR (optional)"]
+        REP["📄 PDF Report (ReportLab)"]
+    end
+
+    MIC --> WS --> RB --> FE --> TRACKS --> FUSE --> DEC --> WS
+    UPL --> REST --> RB
+    DEC --> UI
+    ASR --> UI
+    DEC --> REP
+```
 
 <details>
-<summary>Expand contents</summary>
+<summary><b>🎼 What happens to a single 1.5-second window</b> (click to expand)</summary>
 
-- [Executive Summary](#executive-summary)
-- [Hackathon Context](#hackathon-context)
-- [Problem Statement](#problem-statement)
-- [What VoiceShield Does](#what-voiceshield-does)
-- [Feature Matrix](#feature-matrix)
-- [Product Experience](#product-experience)
-- [System Architecture](#system-architecture)
-- [Runtime Data Flow](#runtime-data-flow)
-- [Decision Logic](#decision-logic)
-- [AI and Forensic Tracks](#ai-and-forensic-tracks)
-- [Explainability](#explainability)
-- [Live Transcription](#live-transcription)
-- [API Surface](#api-surface)
-- [Repository Structure](#repository-structure)
-- [Backend Deep Dive](#backend-deep-dive)
-- [Frontend Deep Dive](#frontend-deep-dive)
-- [Security Model](#security-model)
-- [Threat Model Summary](#threat-model-summary)
-- [Installation](#installation)
-- [Makefile Commands](#makefile-commands)
-- [Environment Variables](#environment-variables)
-- [Demo Flow](#demo-flow)
-- [Testing](#testing)
-- [Sample Data](#sample-data)
-- [Reporting](#reporting)
-- [Deployment Notes](#deployment-notes)
-- [Operational Guardrails](#operational-guardrails)
-- [Known Limitations](#known-limitations)
-- [Future Roadmap](#future-roadmap)
-- [Business Impact for UCO Bank](#business-impact-for-uco-bank)
-- [Quick Verification Checklist](#quick-verification-checklist)
-- [License and Disclaimer](#license-and-disclaimer)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 🎙️ User
+    participant FE as Frontend
+    participant WS as WS /ws/stream
+    participant API as FastAPI
+    participant INF as Inferencer
+    participant ASR as Whisper-tiny
+
+    U->>FE: speaks
+    FE->>WS: PCM/Float32 chunks (24 kHz)
+    WS->>API: append to RingBuffer
+    API->>INF: window ready (24000 samples)
+    par 4 tracks in parallel
+        INF->>INF: AST deepfake transformer
+        INF->>INF: Whisper-encoder head
+        INF->>INF: wav2vec2 + AASIST head
+        INF->>INF: Forensic-DSP features
+    end
+    INF->>API: per-track scores + fused + EMA + reasons
+    API->>ASR: (optional) transcribe window
+    API-->>WS: {window, decision, transcript}
+    WS-->>FE: live UI update
+```
 
 </details>
 
 ---
 
-## 📋 Executive Summary
+## 🎛️ The Four Detection Tracks
 
-**VoiceShield** is a real-time **Audio Forensics Module** designed for banking call centers, IVR workflows, fraud desks, and branch verification teams. It detects **AI-cloned or synthetic voices** during live calls by inspecting acoustic micro-artifacts that humans cannot reliably hear: pitch over-smoothing, missing shimmer, vocoder fingerprints, phase incoherence, high-frequency roll-off, suspicious voiced ratios, and spectrogram anomalies.
+| # | Track | Model / Method | Role | Params | Source |
+|---|-------|----------------|------|--------|--------|
+| 1 | **Neural-C (Primary)** | `motheecreator/Deepfake-audio-detection` (AST — Audio Spectrogram Transformer) | SOTA deepfake classifier | ~94.6 M | HuggingFace, with fallback chain |
+| 2 | **Neural-A** | `wav2vec2-base` + AASIST-style head | Self-supervised corroborator | ~94.4 M | facebook/wav2vec2-base + custom head |
+| 3 | **Neural-B** | Whisper-tiny encoder + classifier head | Speech-aware corroborator | ~8.2 M | openai/whisper-tiny encoder |
+| 4 | **Forensic-DSP** | Physics features: spectral flatness, HNR, jitter, shimmer, formant drift, phase artefacts | Always-on, no-network sanity check | n/a | librosa + numpy |
 
-The system streams audio from the browser to a FastAPI backend, analyzes it through a modular multi-track ML and forensic pipeline, fuses the evidence into a calibrated synthetic-voice probability, and gives a bank operator an actionable recommendation in real time.
-
-> [!IMPORTANT]
-> **Core value proposition:** VoiceShield flags synthetic-voice fraud within the first **10 seconds** of a call and produces explainable forensic evidence for audit, escalation, and compliance review.
-
----
-
-## 🏆 Hackathon Context
-
-| Field | Value |
-|---|---|
-| Event | **UCO Bank x IIT KGP Hackathon 2026** |
-| Domain | Banking fraud prevention, voice security, AI forensics |
-| Project | **VoiceShield** |
-| Version | `0.1.0` |
-| Primary user | Call-center agent, branch verification officer, fraud analyst |
-| Threat | AI voice cloning, synthetic speech, replay/splice attacks, social engineering |
-| Response SLA | **High Risk within first 10 seconds** for suspicious synthetic calls |
+> **AST Fallback Chain** — if the primary HuggingFace model is unavailable / gated / fails to download, the loader transparently tries: `MIT/ast-finetuned-audioset-10-10-0.4593` → `mo-thecreator/Deepfake-audio-detection` → final synthetic-feature stub. The active model is reported in `/health` and `/stats`.
 
 ---
 
-## 🎯 Problem Statement
-
-Banks increasingly rely on phone-based customer service, voice verification, IVR flows, and remote authorization. Generative AI makes this channel vulnerable because attackers can clone a customer's voice from short public audio clips and use it to impersonate them.
-
-VoiceShield addresses three critical failures in current defenses:
-
-1. **Voice biometrics can be bypassed** by high-quality TTS, neural codec speech, and clone models.
-2. **Human agents cannot hear micro-artifacts** such as missing jitter, vocoder over-smoothing, and phase anomalies.
-3. **Metadata-only controls are spoofable**, including caller ID, phone number, device origin, and social context.
-
-VoiceShield shifts the defense from "trust what the caller sounds like" to **measure the acoustic truth of the signal**.
-
----
-
-## ⚡ What VoiceShield Does
-
-VoiceShield gives banking teams a live security layer that can:
-
-- Stream live microphone or uploaded audio into the same detection pipeline.
-- Analyze every call in **3-second windows** with **1-second stride**.
-- Emit **250 ms audio meter telemetry** for smooth real-time UI updates.
-- Run multiple detection tracks: physics-based forensics, SSL-AASIST, Whisper encoder head, and AST deepfake detection.
-- Fuse model scores into a single **P(synthetic)** risk score.
-- Smooth risk through **EMA aggregation** to reduce noisy flicker.
-- Trigger High Risk when the model is confident or when repeated medium-risk windows persist.
-- Generate natural-language forensic reasons.
-- Render spectrogram, waveform, and forensic saliency visuals.
-- Provide real-time speech transcription through Whisper ASR.
-- Recommend banker actions through Agent Assist.
-- Export PDF and JSON forensic dossiers.
-- Evaluate datasets for benchmarking and accuracy tracking.
-
----
-
-## 📊 Feature Matrix
-
-| Capability | Status | Implementation |
-|---|---:|---|
-| Live browser microphone streaming | Implemented | `frontend/src/lib/audio.ts`, `/ws/stream` |
-| Reference sample attack lab | Implemented | `samples/*.wav`, `/samples`, ControlBar buttons |
-| Uploaded file streaming | Implemented | `streamUploadedFile()` with synchronized playback |
-| One-shot upload analysis | Implemented | REST `/upload` |
-| Dataset batch evaluation | Implemented | REST `/datasets/evaluate` |
-| 250 ms live meter telemetry | Implemented | WS `meter` frames |
-| 3s detection windows / 1s stride | Implemented | `AudioCfg` in `backend/app/config.py` |
-| Multi-track fusion | Implemented | `backend/app/inference.py`, `forensics/fusion.py` |
-| Forensic DSP feature extraction | Implemented | `backend/app/forensics/features.py` |
-| AST deepfake detector track | Implemented with fallback | `backend/app/models/ast_deepfake.py` |
-| SSL-AASIST-style track | Implemented with fallback | `backend/app/models/ssl_aasist.py` |
-| Whisper forensic head | Implemented with fallback | `backend/app/models/whisper_head.py` |
-| Whisper live transcription | Implemented | `backend/app/transcription.py` |
-| Hallucination cleanup for ASR | Implemented | `_clean_text()` |
-| EMA decision logic | Implemented | `backend/app/streaming.py` |
-| Spectrogram and Grad-CAM visuals | Implemented | `backend/app/explain/spectrogram.py` |
-| Agent-assist guidance | Implemented | `frontend/src/components/AgentAssist.tsx` |
-| PDF forensic report | Implemented | `backend/app/reports.py` |
-| JSON forensic dossier export | Implemented | `frontend/src/components/SessionReport.tsx` |
-| Dockerized backend/frontend | Implemented | `docker-compose.yml`, `docker/` |
-| Test suite | Implemented | `backend/tests/` |
-| Benchmark script | Implemented | `backend/scripts/bench.py` |
-
----
-
-## 🖥️ Product Experience
-
-VoiceShield is built as an operator console, not a toy classifier. The dashboard is designed for banking users who need fast scanability, confidence, and auditability.
-
-### Main Screens
-
-- **Overview:** Full-screen product landing and live preview.
-- **Live Console:** Real-time risk, spectrogram, fusion pipeline, telemetry, transcript, timeline, and agent guidance.
-- **Sessions:** Recent persisted session audit rows.
-- **Analytics:** Aggregate operational metrics from `/stats`.
-- **Dataset Eval:** Batch evaluation of real or synthetic WAV datasets.
-- **Settings:** Threshold display tuning, telemetry polling interval, density controls, visualization toggles, and backend diagnostics.
-
-### Live Console Panels
-
-- **KPI Strip:** Calls, threats, model status, runtime configuration.
-- **Verdict Card:** Current risk decision and EMA score.
-- **Pipeline View:** Audio -> forensic -> neural tracks -> fusion -> EMA.
-- **Spectrogram View:** Current audio evidence and saliency overlays.
-- **Live Analysis Panel:** Model tracks and score evolution.
-- **Biometrics Panel:** Feature-level forensic indicators.
-- **Timeline:** Window-by-window risk progression.
-- **Threat Fingerprint:** Heuristic synthesis-family classification.
-- **Evidence Panel:** Top forensic reasons.
-- **Activity Feed:** Risk changes and operator actions.
-- **Agent Assist:** Step-up authentication and escalation recommendations.
-- **Telemetry Console:** Meter, level, peak, window progress, and low-level live traces.
-- **Audio Transcript Panel:** Playback controls, volume, speed, transcript segments, and meter cards.
-
-### UI Motion and Interaction Design
-
-The frontend uses real-time state changes as meaningful motion instead of decorative animation:
-
-- **Risk gauge transitions** show synthetic probability rising or stabilizing.
-- **Live spectrogram refreshes** show new evidence each inference window.
-- **Timeline growth** reveals call evolution window-by-window.
-- **Telemetry meter ticks every 250 ms** for responsive audio presence feedback.
-- **Playback-synchronized streaming** prevents audio from running ahead of analysis.
-- **Progress indicators** show next-window readiness.
-- **Agent Assist cards change tone** from normal monitoring to step-up authentication to high-risk escalation.
-
----
-
-## 🏗️ System Architecture
-
-```mermaid
-flowchart LR
-    A[Browser Mic / Uploaded WAV / Demo Sample] --> B[Frontend Audio Client]
-    B -->|16 kHz Int16 PCM| C[WebSocket /ws/stream]
-    C --> D[FastAPI Gateway]
-    D --> E[10s In-Memory Ring Buffer]
-    E --> F[3s Window / 1s Stride]
-    F --> G1[Forensic DSP Track]
-    F --> G2[SSL-AASIST Track]
-    F --> G3[Whisper Encoder Track]
-    F --> G4[AST Deepfake Track]
-    G1 --> H[Weighted Logistic Fusion]
-    G2 --> H
-    G3 --> H
-    G4 --> H
-    H --> I[EMA Decision Engine]
-    I --> J[Risk + Reasons + Stability + Fingerprint]
-    F --> K[Whisper ASR Transcript]
-    J --> L[React Dashboard]
-    K --> L
-    L --> M[PDF / JSON Forensic Dossier]
-    D --> N[JSONL Audit Log]
-```
-
----
-
-## 🔄 Runtime Data Flow
-
-1. User clicks **Live Mic**, **Analyze File**, or a **Reference Sample**.
-2. Frontend opens `ws://host/ws/stream`.
-3. Backend warms models and transcriber before sending an `info` frame.
-4. Frontend starts playback or microphone capture only after backend readiness.
-5. Browser streams chunks as **Int16 PCM**.
-6. Backend writes chunks into a **10-second ring buffer**.
-7. Backend emits `meter` frames every **250 ms**.
-8. Backend emits `window` frames every **1 second** once enough samples exist.
-9. Each window runs through model tracks and forensic DSP features.
-10. Scores are fused into **P(synthetic)**.
-11. EMA decision logic updates session risk.
-12. Whisper ASR emits `transcript` frames roughly every **2 seconds** when speech is present.
-13. Frontend renders live visuals, risk, transcript, reasons, and agent guidance.
-14. On stream completion, backend emits `complete` and writes an audit row.
-15. User can export PDF or JSON dossier.
-
----
-
-## 🧠 Decision Logic
-
-VoiceShield uses a two-layer decision policy.
-
-### Per-Window Fusion
-
-Each 3-second segment receives individual track scores:
-
-- `neural_a`: SSL-AASIST-style score.
-- `neural_b`: Whisper encoder forensic head score.
-- `neural_c`: AST deepfake detector score.
-- `forensic`: physics-based forensic probability.
-- `fused`: weighted logistic fusion probability.
-
-### Session-Level EMA
-
-The backend smooths fused probabilities with:
+## ⚖️ Decision & Fusion Logic
 
 ```text
-EMA_t = alpha * fused_t + (1 - alpha) * EMA_(t-1)
-alpha = 0.55
+per_track_score_i ∈ [0, 1]   (1 = synthetic, 0 = human)
+
+fused = Σ wᵢ · σ(zᵢ)         # weighted, calibrated
+EMA_t = α · fused_t + (1-α) · EMA_{t-1}      # default α = 0.35
+
+decision = LIVE         if EMA_t < 0.45
+         = SUSPICIOUS   if 0.45 ≤ EMA_t < 0.65
+         = DEEPFAKE     if EMA_t ≥ 0.65
 ```
 
-### Risk Thresholds
-
-| Level | Rule |
-|---|---|
-| Low | EMA and fused score below medium threshold |
-| Medium | EMA >= `0.65` but not persistent enough for high |
-| High | EMA >= `0.85`, fused >= `0.85`, or EMA >= `0.65` for 2 consecutive windows |
-
-This design balances fast detection with stability, avoiding single-frame noise while still catching suspicious calls inside the target response window.
-
----
-
-## 🔬 AI and Forensic Tracks
-
-### Track A: SSL-AASIST-Style Detector
-
-- File: `backend/app/models/ssl_aasist.py`
-- Backbone: `facebook/wav2vec2-base`
-- Head: AASIST-inspired graph-attention pooling + MLP.
-- Fallback: Mel-CNN if SSL model weights are unavailable.
-- Role: Neural corroborator for spoofing artifacts.
-
-### Track B: Whisper Encoder Forensic Head
-
-- File: `backend/app/models/whisper_head.py`
-- Backbone: `openai/whisper-tiny` encoder.
-- Head: MLP classifier over pooled encoder embeddings.
-- Fallback: Log-mel statistics MLP.
-- Role: Phonetic and acoustic representation-based spoof scoring.
-
-### Track C: AST Deepfake Detector
-
-- File: `backend/app/models/ast_deepfake.py`
-- Candidate checkpoints:
-  - `MattyB95/AST-ASVspoof5-Synthetic-Voice-Detection`
-  - `WpythonW/ast-fakeaudio-detector`
-  - `MattyB95/AST-ASVspoof2019-Synthetic-Voice-Detection`
-  - `motheecreator/Deepfake-audio-detection`
-- Role: Primary SOTA-style audio classification track when available.
-- Design: Lazy loading, telemetry-aware, graceful fallback.
-
-### Track D: Forensic DSP Features
-
-- File: `backend/app/forensics/features.py`
-- Features:
-  - `pitch_jitter`
-  - `pitch_shimmer`
-  - `spectral_kurtosis`
-  - `spectral_flatness`
-  - `phase_coherence`
-  - `hf_energy_ratio`
-  - `spectral_tilt`
-  - `voiced_ratio`
-- Role: Always-on, explainable, auditor-friendly signal analysis.
-
----
-
-## 💡 Explainability
-
-VoiceShield is designed to explain why a call was flagged.
-
-### Human-Readable Reasons
-
-The fusion layer converts feature contributions into reasons such as:
-
-- **Unnaturally smooth pitch contour**
-- **Suspiciously stable amplitude**
-- **Bandlimited high-frequency content**
-- **Flattened spectrum**
-- **Inter-band phase incoherence**
-- **No micro-pauses or breath events detected**
-- **Anomalous long-term spectral tilt**
-
-### Evidence Visuals
-
-Each analyzed window can include:
-
-- **Mel spectrogram**
-- **Grad-CAM-style forensic saliency**
-- **Waveform preview**
-
-These are sent as base64 PNG payloads to the frontend and embedded into reports.
-
-### Reasoning Chain
-
-Each window includes a grounded reasoning chain with stages:
-
-- Feature extraction
-- AST / neural model scoring
-- Physics-based forensic probability
-- Fusion
-- Verdict
-
-Every step is based on numeric evidence from the pipeline, not free-form LLM generation.
-
----
-
-## 🎙️ Live Transcription
-
-VoiceShield includes live ASR for call context.
-
-- File: `backend/app/transcription.py`
-- Model: `openai/whisper-tiny` by default.
-- Configurable through `VS_ASR_MODEL`.
-- Uses RMS gating to avoid wasting inference on silence.
-- Uses bounded generation for fast segments:
-  - `max_new_tokens`
-  - `num_beams = 1`
-  - `do_sample = False`
-  - `condition_on_prev_tokens = False`
-- Includes hallucination cleanup for repeated characters or meaningless long tokens.
-- Emits `transcript` WebSocket frames to the UI.
+- **Window**: 24 000 samples @ 24 kHz (~1.5 s), 50 % hop on uploads, contiguous on stream.
+- **Latency budget**: ~600–1200 ms per window on a 4-core CPU (warm models).
+- **Why EMA?** Single-window noise (bursts of music, codec hiccups) is real; smoothing keeps the verdict stable while remaining responsive.
+- **Disagreement signal**: when track scores diverge sharply, the verdict is downgraded to `SUSPICIOUS` and surfaced as an explainability reason.
 
 ---
 
 ## 🔌 API Surface
 
-### REST Endpoints
+> Base URL (local): `http://127.0.0.1:8000` · Interactive docs: `/docs` (Swagger), `/redoc`.
 
 | Method | Path | Purpose |
-|---|---|---|
-| GET | `/health` | Runtime health, version, active sessions, loaded model catalog |
-| GET | `/stats` | Dashboard KPIs and runtime audio/model config |
-| GET | `/samples` | List bundled demo WAV samples and metadata |
-| GET | `/samples/{name}` | Serve a safe sample file from `samples/` |
-| POST | `/upload` | Analyze one uploaded audio file through the pipeline |
-| GET | `/sessions` | List recent persisted JSONL audit rows |
-| GET | `/sessions/{sid}` | Return active in-memory session state |
-| GET | `/sessions/{sid}/report` | Generate and download PDF report |
-| POST | `/datasets/evaluate` | Batch-evaluate multiple audio files |
+|--------|------|---------|
+| `GET`  | `/health` | Liveness + which models loaded + which AST variant won the fallback chain |
+| `GET`  | `/stats`  | Runtime counters, model catalog, settings snapshot |
+| `GET`  | `/samples` | List bundled sample WAVs (`samples/`) |
+| `GET`  | `/samples/{name}` | Stream a sample WAV |
+| `POST` | `/upload` | Single-file analysis → per-window scores + summary |
+| `POST` | `/datasets/evaluate` | Batch eval over a folder upload (one-shot JSON) |
+| `POST` | `/datasets/evaluate/stream` 🆕 | **Same batch eval, streamed as NDJSON** with `start / file_start / file_progress / file_done / complete` events for live UI progress |
+| `WS`   | `/ws/stream` | Bidirectional live audio + verdict stream |
+| `GET`  | `/sessions` · `/sessions/{sid}` | Session metadata |
+| `GET`  | `/sessions/{sid}/report` | Generated PDF forensic report |
 
-### WebSocket Endpoint
+<details>
+<summary><b>📨 Sample WS message</b></summary>
 
-| Path | Direction | Payload |
-|---|---|---|
-| `/ws/stream` | Client -> Server | Binary Int16 PCM chunks or text commands like `flush` / `stop` |
-| `/ws/stream` | Server -> Client | JSON frames: `info`, `status`, `meter`, `window`, `transcript`, `state`, `complete`, `error` |
-
-### WebSocket Message Types
-
-| Type | Meaning |
-|---|---|
-| `info` | Session ID, sample rate, thresholds, model readiness, ASR readiness |
-| `status` | Warming models, warming transcriber, transcribing status |
-| `meter` | Live RMS, peak, dB level, samples written, next-window progress |
-| `window` | Full inference result for one detection window |
-| `transcript` | ASR segment text and timing |
-| `state` | High-risk transition state |
-| `complete` | Session completion summary |
-| `error` | Backend error details |
-
----
-
-## 📁 Repository Structure
-
-```text
-VoiceShield/
-├── .gitignore
-├── Makefile
-├── README.md
-├── docker-compose.yml
-├── backend/
-│   ├── pytest.ini
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   ├── inference.py
-│   │   ├── main.py
-│   │   ├── reports.py
-│   │   ├── schemas.py
-│   │   ├── streaming.py
-│   │   ├── transcription.py
-│   │   ├── explain/
-│   │   │   ├── __init__.py
-│   │   │   └── spectrogram.py
-│   │   ├── forensics/
-│   │   │   ├── __init__.py
-│   │   │   ├── features.py
-│   │   │   └── fusion.py
-│   │   └── models/
-│   │       ├── __init__.py
-│   │       ├── ast_deepfake.py
-│   │       ├── common.py
-│   │       ├── ssl_aasist.py
-│   │       └── whisper_head.py
-│   ├── scripts/
-│   │   ├── __init__.py
-│   │   ├── bench.py
-│   │   ├── download_weights.py
-│   │   └── generate_samples.py
-│   └── tests/
-│       ├── __init__.py
-│       ├── test_features.py
-│       ├── test_fusion.py
-│       ├── test_ring_buffer.py
-│       └── test_ws.py
-├── docker/
-│   ├── Dockerfile.backend
-│   ├── Dockerfile.frontend
-│   └── nginx.conf
-├── docs/
-│   └── threat-model.md
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
-│   ├── tsconfig.json
-│   ├── vite.config.ts
-│   ├── public/
-│   │   ├── audioworklet.js
-│   │   └── shield.svg
-│   └── src/
-│       ├── App.tsx
-│       ├── index.css
-│       ├── main.tsx
-│       ├── store.ts
-│       ├── components/
-│       │   ├── ActivityFeed.tsx
-│       │   ├── AgentAssist.tsx
-│       │   ├── AnalyticsPage.tsx
-│       │   ├── AudioTranscriptPanel.tsx
-│       │   ├── BiometricsPanel.tsx
-│       │   ├── ControlBar.tsx
-│       │   ├── DatasetEvalPage.tsx
-│       │   ├── EvidencePanel.tsx
-│       │   ├── ForensicMetricsPanel.tsx
-│       │   ├── GraphBackground.tsx
-│       │   ├── KpiStrip.tsx
-│       │   ├── LandingPage.tsx
-│       │   ├── LatencyPanel.tsx
-│       │   ├── LiveAnalysisPanel.tsx
-│       │   ├── PipelineView.tsx
-│       │   ├── RiskGauge.tsx
-│       │   ├── RobustMetricsRow.tsx
-│       │   ├── SessionReport.tsx
-│       │   ├── SessionsPage.tsx
-│       │   ├── SettingsPage.tsx
-│       │   ├── Sparkline.tsx
-│       │   ├── SpectrogramView.tsx
-│       │   ├── TabNav.tsx
-│       │   ├── TelemetryConsole.tsx
-│       │   ├── ThreatFingerprint.tsx
-│       │   ├── Timeline.tsx
-│       │   ├── Toaster.tsx
-│       │   ├── Topbar.tsx
-│       │   └── VerdictCard.tsx
-│       └── lib/
-│           └── audio.ts
-└── samples/
-    ├── deepfake_sample_1.json
-    ├── deepfake_sample_1.wav
-    ├── deepfake_sample_2.json
-    ├── deepfake_sample_2.wav
-    ├── real_voice_1.json
-    ├── real_voice_1.wav
-    ├── real_voice_2.json
-    └── real_voice_2.wav
+```json
+{
+  "kind": "window",
+  "session_id": "ws-7c3e",
+  "t_start": 4.5,
+  "t_end": 6.0,
+  "scores": {
+    "neural_a": 0.71,
+    "neural_b": 0.66,
+    "neural_c": 0.93,
+    "forensic": 0.58
+  },
+  "fused": 0.84,
+  "ema": 0.81,
+  "decision": "DEEPFAKE",
+  "reasons": ["AST high-confidence", "EMA rising 4 windows", "HNR anomaly"]
+}
 ```
 
-Generated folders intentionally ignored by Git:
-
-- `reports/`
-- `backend/weights/`
-- `backend/.cache/`
-- `.mypy_cache/`
-- `.pytest_cache/`
-- `node_modules/`
-- `frontend/dist/`
-- virtual environments
+</details>
 
 ---
 
-## ⚙️ Backend Deep Dive
+## 🗂️ Repository Layout
 
-### `config.py`
-
-Central runtime configuration.
-
-| Config | Default |
-|---|---:|
-| Sample rate | `16000` Hz |
-| Window size | `3.0` seconds |
-| Stride | `1.0` second |
-| Buffer | `10.0` seconds |
-| Meter interval | `0.25` seconds |
-| FFT size | `1024` |
-| Hop length | `256` |
-| Mel bins | `80` |
-| High threshold | `0.85` |
-| Medium threshold | `0.65` |
-| Consecutive medium windows | `2` |
-| EMA alpha | `0.55` |
-
-### `main.py`
-
-Defines FastAPI application, CORS, REST endpoints, WebSocket streaming, model warmup, upload processing, dataset evaluation, session reporting, and audit log persistence.
-
-### `streaming.py`
-
-Defines:
-
-- `RingBuffer`
-- `Session`
-- `SessionManager`
-- `update_decision()`
-
-This is the heart of live streaming state management.
-
-### `inference.py`
-
-Runs all inference tracks and returns a full `WindowResult` containing:
-
-- scores
-- features
-- reasons
-- stability
-- threat fingerprint
-- spectrogram
-- Grad-CAM image
-- waveform
-- reasoning chain
-
-### `reports.py`
-
-Generates PDF reports using ReportLab, including:
-
-- final risk
-- EMA score
-- window table
-- first flagged time
-- spectrogram evidence
-- forensic saliency evidence
-- disclaimer
+```text
+UCO/
+├── backend/
+│   ├── app/
+│   │   ├── main.py            # FastAPI: REST + WebSocket + dataset streaming
+│   │   ├── inference.py       # 4-track loader, lock-guarded warmup
+│   │   ├── streaming.py       # Ring buffer, decision engine, EMA
+│   │   ├── transcription.py   # Whisper-tiny ASR (optional)
+│   │   ├── features.py        # DSP / forensic features
+│   │   ├── fusion.py          # Calibrated weighted ensemble
+│   │   ├── schemas.py         # Pydantic models
+│   │   └── config.py          # Settings (env-driven)
+│   ├── tests/                 # pytest suite
+│   ├── scripts/               # one-off model & eval helpers
+│   ├── weights/               # downloaded HF caches (gitignored)
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── components/        # ControlBar, DatasetEvalPage, ScoreBar, …
+│   │   ├── lib/audio.ts       # REST + streaming client
+│   │   └── store/             # Zustand session state
+│   ├── public/shield.svg      # 🛡️ brand mark
+│   └── package.json
+├── docker/                    # backend + frontend Dockerfiles
+├── docker-compose.yml
+├── samples/                   # demo WAVs (real + deepfake) with JSON labels
+├── docs/                      # diagrams, media (add your GIFs here)
+├── reports/                   # generated PDF reports (gitignored)
+├── PITCH_DECK.md              # 10-slide hackathon deck
+├── LICENSE                    # MIT
+└── README.md                  # ← you are here
+```
 
 ---
 
-## 🎨 Frontend Deep Dive
+## 🚀 Run It Locally
 
-### `App.tsx`
-
-Top-level application router and layout. Handles tabs:
-
-- `overview`
-- `live`
-- `sessions`
-- `analytics`
-- `datasets`
-- `settings`
-
-### `store.ts`
-
-Central Zustand store for:
-
-- connection state
-- session ID
-- risk state
-- EMA score
-- inference windows
-- forensic features
-- transcript segments
-- playback controls
-- audio meter
-- stats
-- preferences
-- toasts
-- action logs
-
-### `lib/audio.ts`
-
-Browser audio and WebSocket client.
-
-Key responsibilities:
-
-- WebSocket setup and readiness timeout.
-- Microphone capture.
-- AudioWorklet downsampling to 16 kHz.
-- WAV decoding and resampling.
-- Reference sample streaming.
-- Uploaded file streaming with playback synchronization.
-- Playback controls: play, pause, seek, volume, speed.
-- Stats polling.
-- Dataset evaluation.
-
-### `ControlBar.tsx`
-
-Main operator input surface:
-
-- Live Mic
-- Stop
-- Analyze File
-- Evaluate Dataset
-- Reference Samples
-- PDF Report
-- Live transcript and audio controls
-
-### `SessionReport.tsx`
-
-Autonomous forensic dossier modal with:
-
-- final verdict
-- recommendation
-- score distributions
-- risk counts
-- track coverage
-- feature statistics
-- stage latency
-- top windows
-- top reasons
-- transcript
-- JSON export
-
----
-
-## 🔒 Security Model
-
-VoiceShield is prototype-ready for hackathon evaluation and designed with a clear path to banking hardening.
-
-### Implemented Controls
-
-- **No raw audio persistence by default:** live call PCM stays in RAM ring buffer.
-- **Pydantic schemas:** typed payload validation for API and WebSocket messages.
-- **Path traversal guard:** sample serving checks resolved paths stay inside `samples/`.
-- **CORS allowlist:** configurable through `VS_CORS_ORIGINS`.
-- **Server-side PDF generation:** no client-supplied HTML rendering.
-- **Frozen inference:** `torch.inference_mode()` / no runtime training.
-- **Graceful model fallback:** no hard crash if optional HuggingFace checkpoints fail.
-- **Audit metadata:** session ID, time, final risk, window count, EMA, source.
-
-### Production Banking Additions
-
-For a real deployment, add:
-
-- **mTLS** between frontend gateway and backend.
-- **JWT/OAuth2** for REST and WebSocket session authorization.
-- **RBAC** for fraud analyst, branch officer, administrator, and auditor roles.
-- **Encrypted report storage** using AES-256 or cloud KMS-managed keys.
-- **Immutable WORM archive** for high-risk fraud evidence.
-- **SIEM integration** for alerts and investigation workflows.
-- **Rate limiting** per agent, branch, IP, or call-center tenant.
-- **Tenant isolation** for multi-branch / multi-region operations.
-- **PII redaction** on transcript and report exports.
-- **Retention policies** aligned with bank and regulatory requirements.
-
----
-
-## 🛡️ Threat Model Summary
-
-See `docs/threat-model.md` for the full STRIDE analysis.
-
-### Covered Attacks
-
-- Off-the-shelf TTS clones.
-- Voice conversion tools.
-- Neural codec speech.
-- Replayed deepfake over phone codec.
-- Splice attacks: real prefix followed by fake payload.
-- Audio injection through API.
-- Adversarial perturbation against a single model track.
-
-### Defensive Strategy
-
-- Heterogeneous ensemble: DSP + SSL + Whisper + AST.
-- Sticky EMA decision logic.
-- Explainable feature-level evidence.
-- Human-in-the-loop escalation.
-- Reports for audit and fraud review.
-
----
-
-## 🚀 Installation
+> **TL;DR (Docker)**
+> ```bash
+> docker compose up --build
+> # Frontend → http://localhost:5173
+> # Backend  → http://localhost:8000/docs
+> ```
 
 ### Prerequisites
 
-- Python **3.11**
-- Node.js **20+** recommended
-- npm
-- Git
-- Docker Desktop optional
-- Internet access for first-time HuggingFace model download
+| Tool | Version | Why |
+|------|---------|-----|
+| Python | **3.11** (3.12 also OK) | Backend |
+| Node.js | **18 LTS or 20 LTS** | Frontend |
+| FFmpeg | latest | MP3/WebM decoding by `soundfile` / `librosa` |
+| Git LFS | optional | Only if you bring large local weights |
+| Docker Desktop | optional | One-command full stack |
+| RAM | ≥ **6 GB free** | AST + Whisper models in memory |
+| Disk | ~**3 GB** | HuggingFace caches |
 
-### Backend Setup
+> 🌐 **First launch will download ~1.2 GB of HuggingFace weights.** They are cached under `backend/weights/` and the standard `~/.cache/huggingface/`.
+
+---
+
+### 🐳 Path A — Docker Compose (recommended)
+
+```bash
+git clone https://github.com/shubro18202758/Voice-Sheild.git
+cd Voice-Sheild
+docker compose up --build
+```
+
+Visit:
+- **UI:** http://localhost:5173
+- **API docs:** http://localhost:8000/docs
+- **Health:** http://localhost:8000/health
+
+To stop: `Ctrl+C` then `docker compose down`.
+
+---
+
+### 🛠️ Path B — Manual (Backend + Frontend separately)
+
+#### 1 · Backend — Windows (PowerShell)
+
+```powershell
+cd backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+#### 1 · Backend — macOS / Linux (bash/zsh)
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
 pip install -r requirements.txt
-python -m app.main
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Backend runs at:
+You should see, after first model warmup (~30–90 s on CPU):
 
-```text
-http://localhost:8000
+```
+voiceshield: ✅ neural_c (AST) loaded → motheecreator/Deepfake-audio-detection
+voiceshield: ✅ neural_a, neural_b, forensic ready
+INFO:     Uvicorn running on http://127.0.0.1:8000
 ```
 
-### Frontend Setup
+#### 2 · Frontend (any OS)
 
 ```bash
 cd frontend
 npm install
 npm run dev
+# → http://127.0.0.1:5173
 ```
 
-Frontend runs at:
+By default the frontend points at `http://127.0.0.1:8000`. Override via `.env.local`:
 
-```text
-http://localhost:5173
+```env
+VITE_API_BASE=http://127.0.0.1:8000
+VITE_WS_BASE=ws://127.0.0.1:8000
 ```
 
-### Docker Setup
+#### 3 · Smoke test
 
 ```bash
-docker compose up --build
-```
+# Health check
+curl http://127.0.0.1:8000/health
 
-Services:
+# Single-file analysis
+curl -F "file=@samples/deepfake_sample_1.wav" http://127.0.0.1:8000/upload
 
-| Service | URL |
-|---|---|
-| Frontend | `http://localhost:5173` |
-| Backend | `http://localhost:8000` |
-
----
-
-## 🛠️ Makefile Commands
-
-```bash
-make install   # install backend + frontend dependencies
-make backend   # run backend on :8000
-make frontend  # run frontend on :5173
-make up        # docker compose up --build
-make down      # docker compose down
-make test      # run pytest
-make bench     # latency + first-flag benchmark
-make weights   # download HF model weights
-make demo      # generate bundled demo samples
-make clean     # remove local caches/dist artifacts
+# Streaming dataset eval (NDJSON, line-by-line)
+curl -N -F "files=@samples/real_voice_1.wav" -F "files=@samples/deepfake_sample_1.wav" \
+     http://127.0.0.1:8000/datasets/evaluate/stream
 ```
 
 ---
 
-## 🌍 Environment Variables
+## ⚙️ Configuration
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `VS_DEVICE` | `auto` | Runtime device preference |
-| `VS_USE_NEURAL` | `1` | Enable neural model tracks |
-| `VS_ENV` | `PRODUCTION` | Environment label shown in stats |
-| `VS_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed frontend origins |
-| `VS_TRANSCRIBE` | `1` | Enable Whisper ASR |
-| `VS_ASR_MODEL` | `openai/whisper-tiny` | ASR model ID |
-| `VS_ASR_MIN_RMS` | `0.003` | Silence gate for ASR |
-| `VS_ASR_STRIDE_SECONDS` | `2.0` | Transcript segment cadence |
-| `VS_ASR_MAX_NEW_TOKENS` | `48` | ASR output cap |
+All knobs live in `backend/app/config.py` and are env-overridable.
 
-Docker-specific defaults:
+| Variable | Default | Effect |
+|----------|---------|--------|
+| `VS_USE_NEURAL` | `1` | `0` disables all neural tracks (forensic-only mode for low-RAM machines) |
+| `VS_TRANSCRIBE` | `1` | `0` disables Whisper ASR overlay |
+| `VS_ASR_MODEL`  | `openai/whisper-tiny` | Any HF Whisper checkpoint |
+| `VS_DEVICE`     | `cpu` | `cuda` if you have a GPU |
+| `VS_CORS_ORIGINS` | `http://127.0.0.1:5173,http://localhost:5173` | Comma-separated allow-list |
+| `VS_EMA_ALPHA`  | `0.35` | EMA smoothing factor |
+| `VS_TH_SUS` / `VS_TH_FAKE` | `0.45` / `0.65` | Decision thresholds |
 
-| Variable | Value |
-|---|---|
-| `VOICESHIELD_DEVICE` | `cpu` |
-| `VOICESHIELD_USE_NEURAL` | `true` |
+Example:
 
-Note: the current Python app reads the `VS_*` variables. Align Docker variable names before production deployment if container overrides are required.
+```powershell
+$env:VS_USE_NEURAL="1"; $env:VS_DEVICE="cpu"; $env:VS_TRANSCRIBE="0"
+uvicorn app.main:app --reload
+```
 
 ---
 
-## 🎬 Demo Flow
-
-### Two-Minute Pitch Demo
-
-1. Start backend:
-
-   ```bash
-   cd backend
-   python -m app.main
-   ```
-
-2. Start frontend:
-
-   ```bash
-   cd frontend
-   npm run dev
-   ```
-
-3. Open:
-
-   ```text
-   http://localhost:5173
-   ```
-
-4. Click **Open Live Console**.
-
-5. Click a **real** reference sample:
-   - Show low risk.
-   - Show stable EMA.
-   - Show transcript and live meter.
-
-6. Click a **deepfake** reference sample:
-   - Show 250 ms meter ticks.
-   - Show window-by-window risk movement.
-   - Show top forensic reasons.
-   - Show threat fingerprint.
-   - Show Agent Assist recommendation.
-
-7. Click **PDF Report**.
-
-8. Let the autonomous report modal appear and click **Export JSON**.
-
-9. Move to **Dataset Eval** and run a quick batch if time permits.
-
-### Best "Aha" Moment
-
-The best moment is the transition from a calm real sample to a suspicious deepfake sample while the UI simultaneously shows:
-
-- risk gauge movement,
-- spectrogram evidence,
-- Grad-CAM saliency,
-- forensic reasons,
-- live transcript,
-- and banker action guidance.
-
----
-
-## 🧪 Testing
-
-### Backend Tests
+## 🧪 Testing & Quality
 
 ```bash
+# Backend tests
 cd backend
 pytest -q
-```
 
-Test coverage includes:
-
-- forensic feature extraction,
-- fusion behavior,
-- ring buffer correctness,
-- WebSocket flow.
-
-### Frontend Build
-
-```bash
+# Frontend production build
 cd frontend
 npm run build
 ```
 
-### Benchmark
+| Suite | Status |
+|-------|--------|
+| `tests/test_ws.py` | ✅ |
+| `tests/test_features.py` | ✅ |
+| `tests/test_ring_buffer.py` | ✅ |
+| `tests/test_fusion.py` | ⚠️ 2 failing — uses an older 3-arg `fuse/build_scores` signature; **listed openly in transparency below** |
+| `npm run build` | ✅ (~6 s, ~743 KB bundle) |
+
+---
+
+## 🪞 Transparency Report
+
+We refuse to oversell a hackathon prototype. Here is exactly what works, what is faked, and what is fragile.
+
+<details open>
+<summary><b>What is genuinely real</b></summary>
+
+- ✅ End-to-end live pipeline: mic → WebSocket → 4-track inference → fused decision → live UI.
+- ✅ AST deepfake transformer (`motheecreator/Deepfake-audio-detection`) loads from HuggingFace and produces real scores.
+- ✅ Whisper-tiny ASR runs locally and overlays transcripts.
+- ✅ Streaming dataset endpoint (`/datasets/evaluate/stream`) genuinely emits per-file progress as NDJSON.
+- ✅ PDF report (ReportLab) is generated from real session data.
+- ✅ Background model warmup + per-request offloading via `loop.run_in_executor` so the FastAPI event loop never blocks.
+
+</details>
+
+<details open>
+<summary><b>Known limitations</b></summary>
+
+- ⚠️ **CPU-only by default.** First window after cold start can take 2–4 s. With warm models the steady-state is ~0.6–1.2 s/window.
+- ⚠️ **AST fallback chain.** If the primary HF model is gated or the network is offline, the loader silently falls back. `/health` always reports the **active** model — please trust that field, not assumptions.
+- ⚠️ **Calibration is empirical.** Track weights and decision thresholds are tuned on a small in-house demo set (`samples/`). They are **not** production-validated against ASVspoof 2024 / WaveFake / In-the-Wild yet. Treat percentage scores as ordinal, not absolute probabilities.
+- ⚠️ **Two failing tests** in `tests/test_fusion.py` — they exercise an older API signature and are intentionally left red as a TODO marker, **not** silenced.
+- ⚠️ **No authentication.** The API is open on localhost. Do not expose to the public internet without adding auth + rate limiting.
+- ⚠️ **MP3/WebM** uploads depend on a working `ffmpeg` on the host.
+
+</details>
+
+<details>
+<summary><b>What is intentionally simple (hackathon scope)</b></summary>
+
+- 🟡 Forensic-DSP track is feature-engineered, not learned — it is a sanity check, not a SOTA detector.
+- 🟡 Single-tenant, file-system session store (no Postgres / Redis).
+- 🟡 No speaker diarisation; verdicts are per-window, not per-speaker.
+- 🟡 No telephony adapter (SIP/Twilio) — bring your own bridge for production.
+
+</details>
+
+---
+
+## 🗺️ Roadmap
+
+```mermaid
+gantt
+    title VoiceShield — Post-Hackathon Roadmap
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %y
+    section Hardening
+    Auth + Rate limiting          :a1, 2026-05-10, 14d
+    ASVspoof 2024 calibration     :a2, after a1, 21d
+    GPU inference path (Triton)   :a3, after a1, 30d
+    section Productisation
+    Telephony bridge (SIP/Twilio) :b1, after a2, 30d
+    Speaker diarisation           :b2, after a2, 21d
+    Multi-tenant + Postgres       :b3, after b1, 30d
+    section Compliance
+    DPDP / RBI audit trail        :c1, after b3, 21d
+    Banker-grade PDF report v2    :c2, after b1, 14d
+```
+
+---
+
+## 🤝 Contributing
+
+PRs welcome — especially:
+- additional public deepfake datasets in `tests/datasets/`,
+- new track plug-ins implementing `inference.TrackBase`,
+- UI accessibility fixes.
 
 ```bash
-cd backend
-python -m scripts.bench
+git checkout -b feat/your-thing
+# … hack …
+pytest -q && cd ../frontend && npm run build
+git commit -m "feat: your thing"
+git push origin feat/your-thing
 ```
 
-Benchmark target:
-
-- **p95 window latency <= 600 ms**
-- **first high-risk flag <= 10 seconds**
-
 ---
 
-## 📂 Sample Data
+## 📜 License & Credits
 
-The repository includes four demo samples:
+- **License:** [MIT](LICENSE) — use it, fork it, ship it.
+- **Built for:** UCO Bank × IIT Kharagpur Hackathon 2026.
+- **Models we stand on the shoulders of:** Facebook AI (`wav2vec2`), OpenAI (`whisper-tiny`), MIT (`AST`), `motheecreator/Deepfake-audio-detection`, the AASIST authors.
+- **Made with** ☕, `librosa`, and a healthy fear of phone fraud.
 
-| File | Label | Purpose |
-|---|---|---|
-| `samples/real_voice_1.wav` | real | Natural-style baseline demo |
-| `samples/real_voice_2.wav` | real | Natural-style baseline demo |
-| `samples/deepfake_sample_1.wav` | deepfake | Synthetic vocoder-style fingerprint demo |
-| `samples/deepfake_sample_2.wav` | deepfake | Synthetic vocoder-style fingerprint demo |
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:d4af37,50:0e3b66,100:0b1d3a&height=140&section=footer&text=Stay%20safe.%20Hang%20up%20if%20it%20feels%20synthetic.&fontSize=20&fontColor=ffffff&fontAlignY=70&animation=fadeIn" alt="footer wave" />
+</p>
 
-Sample metadata lives in adjacent JSON files.
-
----
-
-## 📄 Reporting
-
-VoiceShield produces two report types.
-
-### Server PDF Report
-
-Endpoint:
-
-```text
-GET /sessions/{sid}/report
-```
-
-Includes:
-
-- final risk,
-- EMA score,
-- window table,
-- first flagged time,
-- spectrogram evidence,
-- forensic saliency evidence,
-- advisory disclaimer.
-
-### Frontend JSON Dossier
-
-Exported from `SessionReport.tsx`.
-
-Includes:
-
-- session ID,
-- filename,
-- duration,
-- verdict,
-- recommendation,
-- threat fingerprint,
-- runtime config,
-- score distribution,
-- model track stats,
-- risk counts,
-- top windows,
-- feature stats,
-- stage latency,
-- top reasons,
-- transcript,
-- all window payloads,
-- dashboard stats.
-
----
-
-## 🐳 Deployment Notes
-
-### Docker Compose
-
-`docker-compose.yml` defines:
-
-- `voiceshield-backend`
-- `voiceshield-frontend`
-- `hf_cache` volume for HuggingFace model cache
-
-### Backend Container
-
-`docker/Dockerfile.backend`:
-
-- Base: `python:3.11-slim`
-- Installs system dependencies:
-  - `libsndfile1`
-  - `ffmpeg`
-  - `curl`
-  - `ca-certificates`
-- Installs Python dependencies.
-- Exposes port `8000`.
-- Defines a `/health` healthcheck.
-
-### Frontend Container
-
-`docker/Dockerfile.frontend`:
-
-- Build stage: `node:20-alpine`
-- Serve stage: `nginx:alpine`
-- Serves Vite build output from Nginx.
-
-### Nginx Proxy
-
-`docker/nginx.conf`:
-
-- Serves SPA routes.
-- Proxies `/api/*` to backend REST.
-- Proxies `/ws/*` to backend WebSocket.
-- Keeps WebSocket read timeout at `3600s`.
-
----
-
-## ⚠️ Operational Guardrails
-
-VoiceShield is an advisory security system.
-
-- Do not use model output as the sole reason to block a customer transaction.
-- Pair High Risk with step-up verification.
-- Route suspicious cases to fraud desk or branch verification.
-- Use reports as audit artifacts, not final legal judgments.
-- Preserve customer trust by keeping a human operator in the loop.
-
----
-
-## 📌 Known Limitations
-
-- No production authentication is currently enforced on API/WebSocket endpoints.
-- Report persistence is filesystem-based rather than database-backed.
-- Raw audio is not persisted by default, so long-term reanalysis requires a separate consent-aware recording pipeline.
-- Speaker enrollment is not implemented; detection is text- and speaker-independent.
-- ASR defaults to English transcription.
-- CPU-only environments may queue windows under heavy concurrent traffic.
-- Neural model availability depends on HuggingFace download/cache state.
-- Demo sample labels are synthetic/natural-style for hackathon demonstration, not a certified banking dataset.
-
----
-
-## 🗺️ Future Roadmap
-
-### Near Term
-
-- Add JWT/OAuth2 and WebSocket authorization.
-- Add encrypted report storage.
-- Add branch, agent, and tenant metadata.
-- Add SIEM webhook integration.
-- Add transcript redaction before export.
-
-### Medium Term
-
-- Add speaker diarization.
-- Add customer voiceprint binding.
-- Add Hindi, Bengali, Tamil, Telugu, Odia, and code-mixed ASR.
-- Add analyst feedback loop for false positives and false negatives.
-- Add per-branch risk dashboards.
-
-### Long Term
-
-- Browser-side lightweight WASM pre-screening.
-- Federated retraining across bank branches.
-- IVR and CRM integration.
-- Real-time fraud case management integration.
-- Certified model calibration on bank-owned datasets.
-
----
-
-## 💼 Business Impact for UCO Bank
-
-VoiceShield can help UCO Bank:
-
-- Detect synthetic voice fraud before transaction completion.
-- Reduce social-engineering risk in call-center and IVR workflows.
-- Give agents clear next-best actions during risky calls.
-- Produce explainable audit evidence for fraud review.
-- Improve customer trust in voice banking channels.
-- Build a reusable security module for public-sector banking.
-
-The result is a practical, explainable, operator-ready defense against AI voice impersonation.
-
----
-
-## ✅ Quick Verification Checklist
-
-- Backend health responds at `/health`.
-- Frontend opens at `http://localhost:5173`.
-- Reference samples load in the control bar.
-- Real sample produces low/stable risk.
-- Deepfake sample raises risk.
-- Meter updates every 250 ms.
-- Transcript panel receives ASR segments.
-- PDF report downloads.
-- JSON dossier exports.
-- Dataset evaluation returns per-file predictions.
-
----
-
-## ⚖️ License and Disclaimer
-
-This repository is a hackathon prototype for research, demonstration, and evaluation. It is not a certified banking fraud-control system without further model validation, security hardening, privacy review, compliance approval, and production observability.
-
-VoiceShield provides probabilistic indicators of synthetic voice content. Operational decisions should be reviewed by trained bank personnel and paired with multi-factor verification.
-
----
-
-<div align="center">
-
-Built for **UCO Bank × IIT KGP Hackathon 2026**
-
-<br/>
-
-<img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" />
-<img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=111" />
-<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
-
-</div>
+<p align="center">
+  <a href="#top">⬆️ Back to top</a>
+</p>
