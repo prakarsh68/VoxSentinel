@@ -1,32 +1,88 @@
-# VoiceShield
+<div align="center">
 
-<p align="center">
-  <strong>Real-Time Audio Forensics for Synthetic Voice Detection</strong><br />
-  UCO Bank x IIT KGP Hackathon 2026 - Banking voice-fraud defense - AI deepfake detection
-</p>
+<img src="frontend/public/shield.svg" width="100" height="100" alt="VoiceShield Logo" />
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-</p>
+<h1>🛡️ VoiceShield</h1>
+
+<p><strong>Real-Time Audio Forensics for Synthetic Voice Detection</strong></p>
+
+<p>UCO Bank x IIT KGP Hackathon 2026 &nbsp;·&nbsp; Banking voice-fraud defense &nbsp;·&nbsp; AI deepfake detection</p>
+
+<br/>
+
+<img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+<img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111" />
+<img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+<img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+
+<br/><br/>
+
+<img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square&logo=opensourceinitiative&logoColor=white" />
+<img alt="Hackathon" src="https://img.shields.io/badge/UCO%20Bank%20%C3%97%20IIT%20KGP-Hackathon%202026-orange?style=flat-square" />
+<img alt="Status" src="https://img.shields.io/badge/Status-Prototype-blueviolet?style=flat-square" />
+<img alt="Platform" src="https://img.shields.io/badge/Platform-WebSocket%20%7C%20WebRTC-0079d3?style=flat-square" />
+<img alt="ML" src="https://img.shields.io/badge/ML-PyTorch%20%7C%20HuggingFace-FF6F00?style=flat-square&logo=huggingface&logoColor=white" />
+
+</div>
 
 ---
 
-## Executive Summary
+## 📚 Table of Contents
+
+<details>
+<summary>Expand contents</summary>
+
+- [Executive Summary](#executive-summary)
+- [Hackathon Context](#hackathon-context)
+- [Problem Statement](#problem-statement)
+- [What VoiceShield Does](#what-voiceshield-does)
+- [Feature Matrix](#feature-matrix)
+- [Product Experience](#product-experience)
+- [System Architecture](#system-architecture)
+- [Runtime Data Flow](#runtime-data-flow)
+- [Decision Logic](#decision-logic)
+- [AI and Forensic Tracks](#ai-and-forensic-tracks)
+- [Explainability](#explainability)
+- [Live Transcription](#live-transcription)
+- [API Surface](#api-surface)
+- [Repository Structure](#repository-structure)
+- [Backend Deep Dive](#backend-deep-dive)
+- [Frontend Deep Dive](#frontend-deep-dive)
+- [Security Model](#security-model)
+- [Threat Model Summary](#threat-model-summary)
+- [Installation](#installation)
+- [Makefile Commands](#makefile-commands)
+- [Environment Variables](#environment-variables)
+- [Demo Flow](#demo-flow)
+- [Testing](#testing)
+- [Sample Data](#sample-data)
+- [Reporting](#reporting)
+- [Deployment Notes](#deployment-notes)
+- [Operational Guardrails](#operational-guardrails)
+- [Known Limitations](#known-limitations)
+- [Future Roadmap](#future-roadmap)
+- [Business Impact for UCO Bank](#business-impact-for-uco-bank)
+- [Quick Verification Checklist](#quick-verification-checklist)
+- [License and Disclaimer](#license-and-disclaimer)
+
+</details>
+
+---
+
+## 📋 Executive Summary
 
 **VoiceShield** is a real-time **Audio Forensics Module** designed for banking call centers, IVR workflows, fraud desks, and branch verification teams. It detects **AI-cloned or synthetic voices** during live calls by inspecting acoustic micro-artifacts that humans cannot reliably hear: pitch over-smoothing, missing shimmer, vocoder fingerprints, phase incoherence, high-frequency roll-off, suspicious voiced ratios, and spectrogram anomalies.
 
 The system streams audio from the browser to a FastAPI backend, analyzes it through a modular multi-track ML and forensic pipeline, fuses the evidence into a calibrated synthetic-voice probability, and gives a bank operator an actionable recommendation in real time.
 
-**Core value proposition:** VoiceShield flags synthetic-voice fraud within the first **10 seconds** of a call and produces explainable forensic evidence for audit, escalation, and compliance review.
+> [!IMPORTANT]
+> **Core value proposition:** VoiceShield flags synthetic-voice fraud within the first **10 seconds** of a call and produces explainable forensic evidence for audit, escalation, and compliance review.
 
 ---
 
-## Hackathon Context
+## 🏆 Hackathon Context
 
 | Field | Value |
 |---|---|
@@ -40,7 +96,7 @@ The system streams audio from the browser to a FastAPI backend, analyzes it thro
 
 ---
 
-## Problem Statement
+## 🎯 Problem Statement
 
 Banks increasingly rely on phone-based customer service, voice verification, IVR flows, and remote authorization. Generative AI makes this channel vulnerable because attackers can clone a customer's voice from short public audio clips and use it to impersonate them.
 
@@ -54,7 +110,7 @@ VoiceShield shifts the defense from "trust what the caller sounds like" to **mea
 
 ---
 
-## What VoiceShield Does
+## ⚡ What VoiceShield Does
 
 VoiceShield gives banking teams a live security layer that can:
 
@@ -74,7 +130,7 @@ VoiceShield gives banking teams a live security layer that can:
 
 ---
 
-## Feature Matrix
+## 📊 Feature Matrix
 
 | Capability | Status | Implementation |
 |---|---:|---|
@@ -103,7 +159,7 @@ VoiceShield gives banking teams a live security layer that can:
 
 ---
 
-## Product Experience
+## 🖥️ Product Experience
 
 VoiceShield is built as an operator console, not a toy classifier. The dashboard is designed for banking users who need fast scanability, confidence, and auditability.
 
@@ -146,7 +202,7 @@ The frontend uses real-time state changes as meaningful motion instead of decora
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart LR
@@ -174,7 +230,7 @@ flowchart LR
 
 ---
 
-## Runtime Data Flow
+## 🔄 Runtime Data Flow
 
 1. User clicks **Live Mic**, **Analyze File**, or a **Reference Sample**.
 2. Frontend opens `ws://host/ws/stream`.
@@ -194,7 +250,7 @@ flowchart LR
 
 ---
 
-## Decision Logic
+## 🧠 Decision Logic
 
 VoiceShield uses a two-layer decision policy.
 
@@ -229,7 +285,7 @@ This design balances fast detection with stability, avoiding single-frame noise 
 
 ---
 
-## AI and Forensic Tracks
+## 🔬 AI and Forensic Tracks
 
 ### Track A: SSL-AASIST-Style Detector
 
@@ -274,7 +330,7 @@ This design balances fast detection with stability, avoiding single-frame noise 
 
 ---
 
-## Explainability
+## 💡 Explainability
 
 VoiceShield is designed to explain why a call was flagged.
 
@@ -314,7 +370,7 @@ Every step is based on numeric evidence from the pipeline, not free-form LLM gen
 
 ---
 
-## Live Transcription
+## 🎙️ Live Transcription
 
 VoiceShield includes live ASR for call context.
 
@@ -332,7 +388,7 @@ VoiceShield includes live ASR for call context.
 
 ---
 
-## API Surface
+## 🔌 API Surface
 
 ### REST Endpoints
 
@@ -370,7 +426,7 @@ VoiceShield includes live ASR for call context.
 
 ---
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 VoiceShield/
@@ -492,7 +548,7 @@ Generated folders intentionally ignored by Git:
 
 ---
 
-## Backend Deep Dive
+## ⚙️ Backend Deep Dive
 
 ### `config.py`
 
@@ -556,7 +612,7 @@ Generates PDF reports using ReportLab, including:
 
 ---
 
-## Frontend Deep Dive
+## 🎨 Frontend Deep Dive
 
 ### `App.tsx`
 
@@ -633,7 +689,7 @@ Autonomous forensic dossier modal with:
 
 ---
 
-## Security Model
+## 🔒 Security Model
 
 VoiceShield is prototype-ready for hackathon evaluation and designed with a clear path to banking hardening.
 
@@ -665,7 +721,7 @@ For a real deployment, add:
 
 ---
 
-## Threat Model Summary
+## 🛡️ Threat Model Summary
 
 See `docs/threat-model.md` for the full STRIDE analysis.
 
@@ -689,7 +745,7 @@ See `docs/threat-model.md` for the full STRIDE analysis.
 
 ---
 
-## Installation
+## 🚀 Installation
 
 ### Prerequisites
 
@@ -745,7 +801,7 @@ Services:
 
 ---
 
-## Makefile Commands
+## 🛠️ Makefile Commands
 
 ```bash
 make install   # install backend + frontend dependencies
@@ -762,7 +818,7 @@ make clean     # remove local caches/dist artifacts
 
 ---
 
-## Environment Variables
+## 🌍 Environment Variables
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -787,7 +843,7 @@ Note: the current Python app reads the `VS_*` variables. Align Docker variable n
 
 ---
 
-## Demo Flow
+## 🎬 Demo Flow
 
 ### Two-Minute Pitch Demo
 
@@ -844,7 +900,7 @@ The best moment is the transition from a calm real sample to a suspicious deepfa
 
 ---
 
-## Testing
+## 🧪 Testing
 
 ### Backend Tests
 
@@ -881,7 +937,7 @@ Benchmark target:
 
 ---
 
-## Sample Data
+## 📂 Sample Data
 
 The repository includes four demo samples:
 
@@ -896,7 +952,7 @@ Sample metadata lives in adjacent JSON files.
 
 ---
 
-## Reporting
+## 📄 Reporting
 
 VoiceShield produces two report types.
 
@@ -944,7 +1000,7 @@ Includes:
 
 ---
 
-## Deployment Notes
+## 🐳 Deployment Notes
 
 ### Docker Compose
 
@@ -987,7 +1043,7 @@ Includes:
 
 ---
 
-## Operational Guardrails
+## ⚠️ Operational Guardrails
 
 VoiceShield is an advisory security system.
 
@@ -999,7 +1055,7 @@ VoiceShield is an advisory security system.
 
 ---
 
-## Known Limitations
+## 📌 Known Limitations
 
 - No production authentication is currently enforced on API/WebSocket endpoints.
 - Report persistence is filesystem-based rather than database-backed.
@@ -1012,7 +1068,7 @@ VoiceShield is an advisory security system.
 
 ---
 
-## Future Roadmap
+## 🗺️ Future Roadmap
 
 ### Near Term
 
@@ -1040,7 +1096,7 @@ VoiceShield is an advisory security system.
 
 ---
 
-## Business Impact for UCO Bank
+## 💼 Business Impact for UCO Bank
 
 VoiceShield can help UCO Bank:
 
@@ -1055,7 +1111,7 @@ The result is a practical, explainable, operator-ready defense against AI voice 
 
 ---
 
-## Quick Verification Checklist
+## ✅ Quick Verification Checklist
 
 - Backend health responds at `/health`.
 - Frontend opens at `http://localhost:5173`.
@@ -1070,8 +1126,23 @@ The result is a practical, explainable, operator-ready defense against AI voice 
 
 ---
 
-## License and Disclaimer
+## ⚖️ License and Disclaimer
 
 This repository is a hackathon prototype for research, demonstration, and evaluation. It is not a certified banking fraud-control system without further model validation, security hardening, privacy review, compliance approval, and production observability.
 
 VoiceShield provides probabilistic indicators of synthetic voice content. Operational decisions should be reviewed by trained bank personnel and paired with multi-factor verification.
+
+---
+
+<div align="center">
+
+Built for **UCO Bank × IIT KGP Hackathon 2026**
+
+<br/>
+
+<img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" />
+<img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=111" />
+<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
+
+</div>
