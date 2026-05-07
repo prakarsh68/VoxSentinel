@@ -357,3 +357,4 @@ export const useStore = create<State>((set, get) => ({
   setCurrentFilename: (name) => set({ currentFilename: name }),
   setSessionComplete: (b) => set({ sessionComplete: b }),
 }));
+

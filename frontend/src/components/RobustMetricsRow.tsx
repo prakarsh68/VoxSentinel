@@ -117,3 +117,4 @@ function formatDuration(sec: number): string {
   const s = Math.round(sec % 60);
   return `${m}m ${s}s`;
 }
+

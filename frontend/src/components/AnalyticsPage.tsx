@@ -242,3 +242,4 @@ function Big({ label, value, icon: Icon, tone }: { label: string; value: string;
 function Empty() {
   return <div className="h-48 flex items-center justify-center text-xs text-ink-400">No session history yet — run a few analyses to populate analytics.</div>;
 }
+

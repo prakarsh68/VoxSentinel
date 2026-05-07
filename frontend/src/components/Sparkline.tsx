@@ -33,3 +33,4 @@ export function Sparkline({ values, height = 28, stroke = "#3a3e45", fill = "rgb
     </svg>
   );
 }
+

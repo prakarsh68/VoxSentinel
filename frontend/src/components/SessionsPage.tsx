@@ -283,3 +283,4 @@ function Sparkline({ values }: { values: number[] }) {
     </svg>
   );
 }
+

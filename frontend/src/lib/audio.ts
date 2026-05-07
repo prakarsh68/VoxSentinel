@@ -498,3 +498,4 @@ export async function evaluateDataset(files: File[], label?: "real" | "synthetic
   if (!r.ok) throw new Error(`evaluate: ${r.status} ${await r.text().catch(() => "")}`);
   return r.json();
 }
+

@@ -78,3 +78,4 @@ function Stat({ label, v, high, medium }: { label: string; v: number | null | un
     </div>
   );
 }
+

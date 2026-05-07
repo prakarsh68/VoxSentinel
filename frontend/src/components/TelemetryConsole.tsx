@@ -210,3 +210,4 @@ export default function TelemetryConsole({ compact = false }: { compact?: boolea
     </div>
   );
 }
+

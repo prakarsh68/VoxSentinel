@@ -245,3 +245,4 @@ function ScoreBar({ v }: { v: number }) {
     </div>
   );
 }
+
