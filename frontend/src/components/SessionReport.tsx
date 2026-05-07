@@ -278,7 +278,7 @@ export default function SessionReport() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `voiceshield-session-${sessionId ?? Date.now()}.json`;
+    a.download = `VoxSentinel-session-${sessionId ?? Date.now()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -299,7 +299,7 @@ export default function SessionReport() {
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 py-4 border-b border-amber-300/20 bg-[#07101d]/95 backdrop-blur">
           <div>
             <div className="text-[10px] uppercase tracking-[0.3em] text-amber-200/70">
-              Autonomous Forensic Report · VoiceShield
+              Autonomous Forensic Report · VoxSentinel
             </div>
             <div className="text-xl font-bold text-white mt-1">
               {filename ?? "Live Session"}{" "}
@@ -637,7 +637,7 @@ export default function SessionReport() {
           {/* Footer */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-white/10">
             <div className="text-[10px] text-white/40 font-mono">
-              Generated autonomously by VoiceShield · model {stats?.model_version ?? "live"} · neural{" "}
+              Generated autonomously by VoxSentinel · model {stats?.model_version ?? "live"} · neural{" "}
               {stats?.use_neural ? "ON" : "OFF"}
             </div>
             <div className="flex gap-2">

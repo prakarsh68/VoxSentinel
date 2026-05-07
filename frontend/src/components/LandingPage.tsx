@@ -86,7 +86,7 @@ export default function LandingPage() {
           </div>
           <div className="leading-tight">
             <div className="font-display font-bold text-[17px] text-white tracking-tight">
-              VoiceShield
+              VoxSentinel
             </div>
             <div className="text-[10px] font-semibold tracking-widest text-steel-300 uppercase">
               UCO Bank · PSB 2026
@@ -134,7 +134,7 @@ export default function LandingPage() {
             </div>
 
             <h1 className="landing-h1">
-              <span className="landing-h1-thin">Voice</span>Shield
+              <span className="landing-h1-thin">Vox</span>Sentinel
             </h1>
             <p className="landing-tagline">
               Audio forensics that detects synthetic voice artifacts in the first 10 seconds of a call — before a cloned voice can pass as a trusted customer.
@@ -246,7 +246,7 @@ export default function LandingPage() {
             <Radar className="h-6 w-6 text-steel-200 mb-4" />
             <h2 className="landing-card-h2">Signal-first fraud response</h2>
             <p className="landing-card-p">
-              VoiceShield keeps the operator inside one auditable loop — stream audio, inspect forensic artifacts, fuse model scores, and act before a cloned voice can pass as a trusted caller.
+              VoxSentinel keeps the operator inside one auditable loop — stream audio, inspect forensic artifacts, fuse model scores, and act before a cloned voice can pass as a trusted caller.
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -277,7 +277,7 @@ export default function LandingPage() {
 
         {/* ─ Footer ─────────────────────────────────────────── */}
         <footer className="landing-footer">
-          © VoiceShield — UCO Bank PSB Hackathon 2026 · Audio Forensics for Voice Security
+          © VoxSentinel — UCO Bank PSB Hackathon 2026 · Audio Forensics for Voice Security
         </footer>
       </div>
     </div>

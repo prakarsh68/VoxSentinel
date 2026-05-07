@@ -199,8 +199,8 @@ const newId = () =>
     ? crypto.randomUUID()
     : Math.random().toString(36).slice(2);
 
-const PREFS_KEY = "voiceshield.prefs.v1";
-const TAB_KEY = "voiceshield.tab.v2";
+const PREFS_KEY = "VoxSentinel.prefs.v1";
+const TAB_KEY = "VoxSentinel.tab.v2";
 const loadPrefs = (): State["prefs"] => {
   const def = {
     highThreshold: 0.85,

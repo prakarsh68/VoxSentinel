@@ -67,7 +67,7 @@ export default function App() {
 
           <footer className="text-[11px] text-ink-400 text-center pt-4">
             Decisions are advisory. Always pair with multi-factor verification before acting on
-            suspected synthetic-voice fraud. © VoiceShield prototype · UCO Bank PSB Hackathon 2026.
+            suspected synthetic-voice fraud. © VoxSentinel prototype · UCO Bank PSB Hackathon 2026.
           </footer>
         </main>
 

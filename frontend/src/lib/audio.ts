@@ -53,8 +53,8 @@ function startPlayback(blob: Blob, filename?: string) {
     // Best-effort autoplay; browsers may block until user gesture (file picker counts).
     playbackEl.play().then(() => syncPlayback(filename)).catch(() => syncPlayback(filename));
     // expose globally so an audio control surface in the UI can attach to it
-    (window as any).__voiceshield_playback = playbackEl;
-    window.dispatchEvent(new CustomEvent("voiceshield:playback", { detail: { url: playbackUrl, filename } }));
+    (window as any).__VoxSentinel_playback = playbackEl;
+    window.dispatchEvent(new CustomEvent("VoxSentinel:playback", { detail: { url: playbackUrl, filename } }));
   } catch { /* ignore */ }
 }
 
@@ -68,8 +68,8 @@ function stopPlayback() {
     try { URL.revokeObjectURL(playbackUrl); } catch {}
     playbackUrl = null;
   }
-  (window as any).__voiceshield_playback = null;
-  window.dispatchEvent(new CustomEvent("voiceshield:playback", { detail: { url: null } }));
+  (window as any).__VoxSentinel_playback = null;
+  window.dispatchEvent(new CustomEvent("VoxSentinel:playback", { detail: { url: null } }));
   useStore.getState().setPlayback({
     url: undefined,
     filename: undefined,

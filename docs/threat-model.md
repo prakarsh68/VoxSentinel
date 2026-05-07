@@ -1,9 +1,9 @@
-# VoiceShield · Threat Model
+# VoxSentinel · Threat Model
 
 UCO Bank PSB Hackathon 2026 — Problem 2 (Audio Forensics for Voice Security).
 
 ## 1. System overview
-VoiceShield ingests live or sampled call audio in 4-second windows (2-second stride),
+VoxSentinel ingests live or sampled call audio in 4-second windows (2-second stride),
 runs a three-headed forensic + neural ensemble, fuses the scores with a calibrated
 logistic, and emits per-window risk plus a sticky session decision (`low | medium | high`).
 Decision rule: EMA(P_synthetic) ≥ 0.85 once **or** ≥ 0.65 for two consecutive windows.
@@ -63,7 +63,7 @@ Caller ──▶ Banker browser (mic / WAV) ──▶ WS /ws/stream ──▶ Fa
 
 ## 6. Privacy & compliance
 - No raw call audio is written to disk in default config.
-- Session audit retains **only** metadata; can be disabled by setting `VOICESHIELD_DISABLE_AUDIT=1` (future flag).
+- Session audit retains **only** metadata; can be disabled by setting `VoxSentinel_DISABLE_AUDIT=1` (future flag).
 - PDF reports are user-initiated and contain only summary stats + low-resolution mel thumbnails — no transcripts.
 - Suitable for on-prem deployment behind a bank's existing call-center perimeter.
 

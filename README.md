@@ -1,6 +1,6 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════╗
-║   VoiceShield · Real-time Voice Forensics for Banking Fraud Defense      ║
+║   VoxSentinel · Real-time Voice Forensics for Banking Fraud Defense      ║
 ║   UCO Bank × IIT KGP — Hackathon 2026                                     ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
@@ -9,11 +9,11 @@
 
 <!-- Animated wave header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1d3a,50:0e3b66,100:d4af37&height=220&section=header&text=VoiceShield&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Real-time%20AI%20Voice%20Forensics%20for%20Banking%20Fraud%20Defense&descSize=18&descAlignY=60&descAlign=50&animation=fadeIn" alt="VoiceShield banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1d3a,50:0e3b66,100:d4af37&height=220&section=header&text=VoxSentinel&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Real-time%20AI%20Voice%20Forensics%20for%20Banking%20Fraud%20Defense&descSize=18&descAlignY=60&descAlign=50&animation=fadeIn" alt="VoxSentinel banner" />
 </p>
 
 <p align="center">
-  <img src="frontend/public/shield.svg" width="92" alt="VoiceShield logo" />
+  <img src="frontend/public/shield.svg" width="92" alt="VoxSentinel logo" />
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 </p>
 
 <p align="center">
-  <i>Banking fraud in 2026 doesn't knock — it <b>calls</b>. VoiceShield listens with you, every window, every second.</i>
+  <i>Banking fraud in 2026 doesn't knock — it <b>calls</b>. VoxSentinel listens with you, every window, every second.</i>
 </p>
 
 <p align="center">
@@ -91,7 +91,7 @@
 
 ## 🎬 Abstract
 
-> **VoiceShield** is a real-time, multi-track AI forensics engine that **listens to live phone or upload audio and decides whether the speaker is a human or a synthetic voice (deepfake / TTS / voice clone)** — within **one analysis window (~1.5 s)**.
+> **VoxSentinel** is a real-time, multi-track AI forensics engine that **listens to live phone or upload audio and decides whether the speaker is a human or a synthetic voice (deepfake / TTS / voice clone)** — within **one analysis window (~1.5 s)**.
 >
 > Built for banking call-centres and KYC flows, it fuses **four independent detectors** (one SOTA transformer + two corroborating neural heads + a physics-based forensic stack) into a single calibrated **fused score**, smooths it with an **EMA stabiliser**, and streams `LIVE / SUSPICIOUS / DEEPFAKE` decisions plus an explanation of *why* over WebSocket — no GPU required for the demo.
 
@@ -137,7 +137,7 @@ A bank needs a **gatekeeper** that runs **on every window of every call**, trans
   <img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="60" />
 </p>
 
-VoiceShield is that gatekeeper. It is:
+VoxSentinel is that gatekeeper. It is:
 
 | ✨ | Property | What it means in practice |
 |----|----------|---------------------------|
@@ -430,8 +430,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 You should see, after first model warmup (~30–90 s on CPU):
 
 ```
-voiceshield: ✅ neural_c (AST) loaded → motheecreator/Deepfake-audio-detection
-voiceshield: ✅ neural_a, neural_b, forensic ready
+VoxSentinel: ✅ neural_c (AST) loaded → motheecreator/Deepfake-audio-detection
+VoxSentinel: ✅ neural_a, neural_b, forensic ready
 INFO:     Uvicorn running on http://127.0.0.1:8000
 ```
 
@@ -556,7 +556,7 @@ We refuse to oversell a hackathon prototype. Here is exactly what works, what is
 
 ```mermaid
 gantt
-    title VoiceShield — Post-Hackathon Roadmap
+    title VoxSentinel — Post-Hackathon Roadmap
     dateFormat  YYYY-MM-DD
     axisFormat  %b %y
     section Hardening

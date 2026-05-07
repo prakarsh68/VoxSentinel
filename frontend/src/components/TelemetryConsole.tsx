@@ -111,7 +111,7 @@ export default function TelemetryConsole({ compact = false }: { compact?: boolea
             style={{ color: riskColor, background: riskColor }}
           />
           <span className="font-mono text-[11px] tracking-[0.2em] text-gold-300">
-            VOICESHIELD ▸ TELEMETRY CONSOLE
+            VoxSentinel ▸ TELEMETRY CONSOLE
           </span>
         </div>
         <div className="flex items-center gap-4 font-mono text-[10px] text-silver-400">
